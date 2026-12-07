@@ -1,4 +1,4 @@
-# suffrl: Does RL teach search agents to ignore what they know?
+# search-agent-sufficiency: does RL teach search agents to ignore what they know?
 
 Code for the CS 769 (Advanced NLP, UW–Madison, Fall 2026) final project by Soumyadeep Datta.
 
