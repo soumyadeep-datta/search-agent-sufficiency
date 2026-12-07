@@ -1,0 +1,14 @@
+data/
+runs/
+runs_*/
+rq2/
+rq2_eval/
+hf_cache/
+logs/
+results*/
+*.npy
+*.npz
+*.tgz
+__pycache__/
+*.pyc
+.DS_Store

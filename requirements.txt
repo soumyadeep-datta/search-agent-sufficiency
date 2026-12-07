@@ -1,0 +1,12 @@
+# torch is installed separately by setup.sh from the PyTorch CUDA index (see TORCH_CUDA there)
+transformers==4.57.1
+accelerate
+datasets
+huggingface_hub
+scikit-learn
+scipy
+pandas
+matplotlib
+joblib
+gdown
+peft>=0.15,<0.23
