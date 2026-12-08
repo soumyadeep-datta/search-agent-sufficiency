@@ -81,10 +81,11 @@ def main():
         offs = enc.pop("offset_mapping")
         enc = {k: v.to(dev) for k, v in enc.items()}
         with torch.no_grad():
-            logits = model(**enc).logits.float()
-        logp = torch.log_softmax(logits[:, :-1], -1)
-        tgt = enc["input_ids"][:, 1:]
-        tok_lp = logp.gather(-1, tgt[..., None])[..., 0].cpu().numpy()   # log p(token t+1)
+            logits = model(**enc).logits[:, :-1]
+            tgt = enc["input_ids"][:, 1:]
+            tok_lp = (logits.gather(-1, tgt[..., None])[..., 0].float()
+                      - torch.logsumexp(logits.float(), -1)).cpu().numpy()   # log p(token t+1)
+            del logits
         mask = enc["attention_mask"][:, 1:].cpu().numpy()
         for i, (qid, cond, q, docs, slot) in enumerate(chunk):
             pre_len, spans = metas[i]
