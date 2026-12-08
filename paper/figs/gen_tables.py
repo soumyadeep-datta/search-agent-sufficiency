@@ -192,7 +192,7 @@ L3 += [r"\end{tabular}",
        r"layer 13 gives 0.874 / 0.890 / 0.876).}", r"\label{tab:robust}", r"\end{table}", ""]
 
 # ---------------------------------------------------------------- RQ2 full table
-rq = find("rq2_summary.md")
+rq = find("results_dec7/results_rq2/rq2_summary.md") or find("rq2_summary.md")
 L4 = []
 if rq:
     txt = open(rq).read().split("## Probes")

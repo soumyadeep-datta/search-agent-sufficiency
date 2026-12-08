@@ -40,13 +40,13 @@ for m in MODEL_C:
     ax.scatter(xs, PROBE[m], s=26, color=MODEL_C[m], zorder=3, label=f"{m}: probe")
     ax.scatter(xs, DECIS[m], s=26, facecolor="white", edgecolor=MODEL_C[m], lw=1.3, zorder=3, label=f"{m}: decision")
 ax.axhline(0.5, color=INK2, lw=0.8, ls=":")
-ax.text(-0.45, 0.505, "chance", color=INK2, fontsize=6.5, ha="left", va="bottom")
+ax.text(3.55, 0.49, "chance", color=INK2, fontsize=6.5, ha="right", va="top")
 ax.set_xticks(x); ax.set_xticklabels(SET, fontsize=6.8)
-ax.set_ylim(0.45, 1.0); ax.set_ylabel("AUROC, complete vs. incomplete")
+ax.set_ylim(0.40, 1.0); ax.set_ylabel("AUROC, complete vs. incomplete")
 ax.set_title("(a) Hidden-state probe (filled) vs. agent decision (hollow)", loc="left", color=INK)
 ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
 h = [plt.Line2D([], [], marker="o", ls="", color=MODEL_C[m], label=m) for m in MODEL_C]
-ax.legend(handles=h, frameon=False, ncol=3, loc="lower right", bbox_to_anchor=(1.0, 0.03), handletextpad=0.2)
+ax.legend(handles=h, frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(0.0, 0.0), handletextpad=0.2)
 
 for m in MODEL_C:
     bx.plot(x, CRIT[m], marker="o", ms=4, color=MODEL_C[m], lw=1.2, label=m)
@@ -144,12 +144,16 @@ LOGS = os.path.join(ROOT, "results_rq2", "train_logs")
 show = [("v3_em", "IDK 0, seed 0", "#257de0", "-"), ("v3_idk10", "IDK 0.10, seed 0", "#257de0", "--"),
         ("v3s1_idk10", "IDK 0.10, seed 1", "#f47230", "--"), ("v3_idk20", "IDK 0.20, seed 0", "#f47230", "-"),
         ("v3c_idk30", "IDK 0.30 if incomplete, seed 0", "#00b894", "-"),
-        ("v3cs1_idk30", "IDK 0.30 if incomplete, seed 1", "#00b894", "--")]
+        ("v3cs1_idk30", "IDK 0.30 if incomplete, seeds 1-3", "#00b894", "--"),
+        ("v3cs2_idk30", None, "#00b894", "--"), ("v3cs3_idk30", None, "#00b894", "--"),
+        ("v3cs4_idk30", "IDK 0.30 if incomplete, seed 4", "#00b894", ":")]
 for run, lab, col, ls in show:
     p = os.path.join(LOGS, run + ".jsonl")
     if not os.path.exists(p):
         continue
     L = [json.loads(l) for l in open(p)]
+    if len(L) < 250:  # skip runs whose training log is not complete
+        continue
     s = np.array([r["step"] for r in L]); a = np.array([r["abstain_incomplete"] for r in L], float)
     k = 10
     sm = np.convolve(np.nan_to_num(a), np.ones(k) / k, mode="valid")

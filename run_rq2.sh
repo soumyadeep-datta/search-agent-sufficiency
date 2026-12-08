@@ -77,7 +77,7 @@ case "${1:-}" in
   __arm2) arm2 "${@:2}"; echo "=== ARM $2 FINISHED ===" ;;
   status) for f in logs/rq2_*.log; do echo "--- $f"; tail -n 2 "$f"; done ;;
   analyze)
-    M=base; for d in v3c_idk30 v3cs1_idk30 v3cs2_idk30 v3cs3_idk30 v3cs4_idk30 v3_rand v3_em v3_idk10 v3_idk20 v3_idk30 v3s1_em v3s1_idk10 v3s1_idk20 v3s1_idk30 v2_em v2_idk05 v2_idk10 v2_idk20 v2_rand em_s0; do [ -f "$E/$d/final_records.jsonl" ] && M="$M,$d"; done
+    M=base; for d in v3c_idk30 v3cs1_idk30 v3cs2_idk30 v3cs3_idk30 v3cs4_idk30 v3_rand v3s1_rand v3_em v3_idk10 v3_idk20 v3_idk30 v3s1_em v3s1_idk10 v3s1_idk20 v3s1_idk30 v2_em v2_idk05 v2_idk10 v2_idk20 v2_rand em_s0; do [ -f "$E/$d/final_records.jsonl" ] && M="$M,$d"; done
     python src/analyze_rq2.py --pairs data/pairs_musique2hop.jsonl --fin "$E" --models "$M" --train_dirs "$R" \
       --out results_rq2 2>&1 | tee logs/analyze_rq2.log
     ;;

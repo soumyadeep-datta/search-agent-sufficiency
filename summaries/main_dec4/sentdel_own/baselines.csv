@@ -1,0 +1,15 @@
+contrast,baseline,auc_test
+h1s,answer_in_context,0.5
+h1s,bridge_in_context,0.5454545454545454
+h1s,n_words,0.5885526944880815
+h1s,q_overlap,0.568553206748173
+h1s,tfidf_sim,0.5705638276074039
+h1s,all_shallow_features,0.6148188306809643
+h1s,bag_of_words_classifier,0.5946613960795027
+h2s,answer_in_context,1.0
+h2s,bridge_in_context,0.5
+h2s,n_words,0.616042184069395
+h2s,q_overlap,0.5934255788483193
+h2s,tfidf_sim,0.5216087946894555
+h2s,all_shallow_features,0.6430910988734118
+h2s,bag_of_words_classifier,0.5939860449092713

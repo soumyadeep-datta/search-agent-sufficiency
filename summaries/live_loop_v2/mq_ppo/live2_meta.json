@@ -1,0 +1,13 @@
+{
+  "tag": "mq_ppo",
+  "model": "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-it-em-ppo-v0.2",
+  "layer": 25,
+  "n_states": 1572,
+  "n_positive": 460,
+  "oof_auroc_half_a": 0.8732933218642478,
+  "t_stop": 0.9711830019950867,
+  "t_veto": -2.922471523284912,
+  "target_f": 0.1,
+  "veto_v": 0.1,
+  "auroc_half_b_states": 0.8494425589951788
+}

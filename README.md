@@ -10,13 +10,18 @@ answer-or-search decision uses that information. Three possible effects of RL ar
 
 **Main findings.**
 - A linear probe on one hidden state separates complete from incomplete evidence with AUROC 0.89–0.96 in all
-  15 models (Qwen2.5-3B/7B, Llama-3.2-3B; pre-RL, Search-R1 PPO, Search-R1 GRPO; MuSiQue and HotpotQA).
+  15 model–dataset pairs (9 models: Qwen2.5-3B/7B and Llama-3.2-3B, each pre-RL, Search-R1 PPO and Search-R1 GRPO;
+  MuSiQue and HotpotQA).
 - The agents' answer-or-search decisions reach 0.50–0.69. The gap already exists before RL; RL mainly moves the
   answer threshold.
 - Thresholding the probe answers on 65–87% of complete-evidence cases at a 10% false-answer rate, 3–6 times as often
   as the recalibrated agent.
-- In controlled RL (Qwen2.5-1.5B, LoRA GRPO), rewards that differ only in the payoff for "I don't know" keep the
-  probe intact but weaken the decision's use of it, and abstention ends at all or nothing.
+- In a live multi-turn search loop, a probe trained on live states raises pre-RL exact match by 2.7 (MuSiQue) and
+  4.4 (HotpotQA) points; for RL agents it does not change accuracy but cuts unnecessary searches by 38–61%.
+- In controlled RL (Qwen2.5-1.5B, LoRA GRPO), every arm keeps the probe (0.88–0.90) while the "I don't know" score
+  separates evidence less well (0.46–0.61 vs 0.69 before). A random reward keeps 0.68 at the lower learning rate but
+  falls to 0.60–0.62 at the higher one, so part of that drop is training drift. A fixed reward for abstaining ends
+  at all or nothing; paying for it only on incomplete evidence stays selective in 2 of 5 seeds.
 
 ## Layout
 | Path | What it does | GPU |
@@ -33,8 +38,21 @@ answer-or-search decision uses that information. Three possible effects of RL ar
 | `src/rq2_train.py`, `src/analyze_rq2.py` | RQ2: LoRA GRPO on one answer-or-abstain decision; arms differ only in the "I don't know" reward | yes / no |
 | `src/fluency.py`, `src/make_viewer.py` | Fluency check of the edits; HTML evidence viewer | yes / no |
 | `run_*.sh` | Job queues used on the shared GPU server (`run_queue.sh`, `run_live2.sh` run lists of jobs per GPU in the background) | – |
-| `paper/figs/` | Scripts that make the report's figures and appendix tables from the analysis outputs | no |
+| `paper/figs/` | Scripts that make the report's figures (`make_figs.py`) and appendix tables (`gen_tables.py`, `gen_live_tables.py`, `wrap_tables.py`) from the analysis outputs | no |
+| `summaries/` | The analysis outputs behind every number in the report (summaries, CSVs, RQ2 training logs); no GPU needed to check them | – |
 | `tests/` | Synthetic data and a tiny model for offline tests | no |
+
+## Where each result in the report comes from
+| Report | File in `summaries/` |
+|---|---|
+| Probe vs decision AUROC, H/F, d′, c (Fig. 1, Table 6) | `main_dec4/core`, `main_dec4/q7`, `main_dec4/llama`, `musique_qwen3b`, `extra/hotpot*` (`behavior.csv`, `probes.csv`, `summary.md`) |
+| Shortcut baselines, repeated splits (Tables 4–5) | `*/baselines.csv`, `main_dec4/sentdel_own` |
+| Filler swap, closed-book, final turn, decision rules (Fig. 2, Tables 7–8) | `main_dec4/final`, `extra/final_*` (`final_summary.md`, `robust_splits.csv`) |
+| Steering (Table 11) | `steering_k48/final_summary.md` |
+| Live loop (Tables 3, 9, 10) | `live_loop_v2/*/live2_summary.md`, `live2_meta.json` |
+| RQ2 arms and training curves (Fig. 3, Table 12) | `rq2/rq2_summary.md`, `rq2/train_logs/*.jsonl` |
+
+Regenerate the figures with `python paper/figs/make_figs.py <results root>`.
 
 ## Running
 ```bash

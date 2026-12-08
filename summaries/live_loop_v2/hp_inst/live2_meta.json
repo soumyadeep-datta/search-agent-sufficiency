@@ -1,0 +1,13 @@
+{
+  "tag": "hp_inst",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "layer": 25,
+  "n_states": 726,
+  "n_positive": 111,
+  "oof_auroc_half_a": 0.9453599941404819,
+  "t_stop": -1.055267572402954,
+  "t_veto": -2.4025299549102783,
+  "target_f": 0.1,
+  "veto_v": 0.1,
+  "auroc_half_b_states": 0.8890511174083002
+}

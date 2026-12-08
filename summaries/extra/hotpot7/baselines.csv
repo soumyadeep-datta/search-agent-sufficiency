@@ -1,0 +1,15 @@
+contrast,baseline,auc_test
+h1,answer_in_context,0.5
+h1,bridge_in_context,0.5
+h1,n_words,0.5014645231882838
+h1,q_overlap,0.792323878461409
+h1,tfidf_sim,0.5845568554835452
+h1,all_shallow_features,0.7866004545071965
+h1,bag_of_words_classifier,0.5290867772073058
+h2,answer_in_context,1.0
+h2,bridge_in_context,0.5
+h2,n_words,0.5055297467958046
+h2,q_overlap,0.67370625660825
+h2,tfidf_sim,0.521302971916549
+h2,all_shallow_features,0.6804904196492055
+h2,bag_of_words_classifier,0.6111530682542431
