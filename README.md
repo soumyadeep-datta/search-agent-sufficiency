@@ -50,7 +50,7 @@ answer-or-search decision uses that information. Three possible effects of RL ar
 | Filler swap, closed-book, final turn, decision rules (Fig. 2, Tables 7–8) | `main_dec4/final`, `extra/final_*` (`final_summary.md`, `robust_splits.csv`) |
 | Steering (Table 11) | `steering_k48/final_summary.md` |
 | Live loop (Tables 3, 9, 10) | `live_loop_v2/*/live2_summary.md`, `live2_meta.json` |
-| RQ2 arms and training curves (Fig. 3, Table 12) | `rq2/rq2_summary.md`, `rq2/train_logs/*.jsonl` |
+| RQ2 arms and training curves (Fig. 3, Table 12) | `controlled_rl/rq2_summary.md`, `controlled_rl/train_logs/*.jsonl` |
 
 Regenerate the figures with `python paper/figs/make_figs.py <results root>`.
 

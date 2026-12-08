@@ -1,0 +1,5 @@
+{"step": 1, "reward": 0.234375, "loss": 0.0027903099544346333, "abstain_complete": 0.0, "abstain_incomplete": 0.0, "em_complete": 0.09375, "notag": 0.0, "mean_len": 62.0234375, "secs": 130}
+{"step": 2, "reward": 0.3359375, "loss": -0.033882245887070894, "abstain_complete": 0.0, "abstain_incomplete": 0.0, "em_complete": 0.08928571428571429, "notag": 0.0, "mean_len": 57.59375, "secs": 243}
+{"step": 3, "reward": 0.3046875, "loss": -0.16967169847339392, "abstain_complete": 0.0, "abstain_incomplete": 0.0, "em_complete": 0.0625, "notag": 0.0, "mean_len": 51.765625, "secs": 360}
+{"step": 4, "reward": 0.25, "loss": 0.018535106908529997, "abstain_complete": 0.0, "abstain_incomplete": 0.0, "em_complete": 0.0625, "notag": 0.0, "mean_len": 64.859375, "secs": 496}
+{"step": 5, "reward": 0.328125, "loss": 0.23325057537294924, "abstain_complete": 0.0, "abstain_incomplete": 0.0, "em_complete": 0.03125, "notag": 0.0, "mean_len": 39.1484375, "secs": 614}
