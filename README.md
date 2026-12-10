@@ -81,5 +81,5 @@ Models: `Qwen/Qwen2.5-{3B,7B}-Instruct`, `meta-llama/Llama-3.2-3B-Instruct`, and
 `run_all.sh` is the midterm script; the final runs use `--first_turn sampled` as above.
 
 ## Use of AI
-Most of the code was written with Claude (Anthropic); `src/live_search.py` and `run_live.sh` were written with
+The code was written with the help of Claude (Anthropic); `src/live_search.py` and `run_live.sh` were written with the help of
 Gemini (Google). The author designed the study, ran all experiments and checked the results.
